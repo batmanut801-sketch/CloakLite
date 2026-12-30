@@ -61,13 +61,14 @@ The workflow builds two things:
 - The app for iPhone (Release, no signing), packed as
   `CloakLite-unsigned.ipa`.
 
-To download the unsigned IPA:
+After the build, the workflow adds the IPA to a release named
+**Latest unsigned build**. To download the unsigned IPA:
 
-1. Sign in to GitHub.
-2. Open the **Actions** tab and select the newest **Build CloakLite** run.
-3. Go to the **Artifacts** section at the bottom of the page.
-4. Press **CloakLite-unsigned-ipa** to download a ZIP file.
-5. Unzip the file to get `CloakLite-unsigned.ipa`.
+1. Open the **Releases** page of the repository.
+2. Open the release named **Latest unsigned build**.
+3. Press `CloakLite-unsigned.ipa` under **Assets**.
+
+You do not need to sign in to GitHub for this.
 
 The IPA has no signature. An iPhone does not install it as it is. You must
 sign it with your Apple ID or your developer certificate first, for example
