@@ -48,6 +48,31 @@ You need a Mac with Xcode 16 or newer. The app needs iOS 17 or newer.
    **Signing & Capabilities**, select your team, and change the bundle
    identifier (`com.example.CloakLite`) to your own value.
 
+## GitHub Actions build
+
+GitHub builds the app for you. The workflow is in
+`.github/workflows/build.yml`. It runs on every push to `main`. You can
+also start it by hand: open the **Actions** tab, select **Build CloakLite**,
+and press **Run workflow**.
+
+The workflow builds two things:
+
+- The app for the iOS Simulator (Debug, no signing).
+- The app for iPhone (Release, no signing), packed as
+  `CloakLite-unsigned.ipa`.
+
+To download the unsigned IPA:
+
+1. Sign in to GitHub.
+2. Open the **Actions** tab and select the newest **Build CloakLite** run.
+3. Go to the **Artifacts** section at the bottom of the page.
+4. Press **CloakLite-unsigned-ipa** to download a ZIP file.
+5. Unzip the file to get `CloakLite-unsigned.ipa`.
+
+The IPA has no signature. An iPhone does not install it as it is. You must
+sign it with your Apple ID or your developer certificate first, for example
+with Xcode or a sideload tool.
+
 ## Change the app name
 
 1. Rename the `CloakLite` folder.
