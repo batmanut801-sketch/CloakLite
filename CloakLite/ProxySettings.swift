@@ -51,11 +51,11 @@ final class ProxySettings: ObservableObject {
               components.query == nil,
               components.fragment == nil,
               let host = components.host, !host.isEmpty,
-              let portNumber = components.port, (1...65535).contains(portNumber) else {
+              let portNumber = components.port, (1...65535).contains(portNumber),
+              let port = NWEndpoint.Port(rawValue: UInt16(portNumber)) else {
             return nil
         }
 
-        let port = NWEndpoint.Port(rawValue: UInt16(portNumber))
         let scheme = hasScheme ? (components.scheme?.lowercased() ?? "") : "http"
         let endpoint = NWEndpoint.hostPort(host: NWEndpoint.Host(host), port: port)
 
